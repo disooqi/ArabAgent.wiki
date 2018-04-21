@@ -1,0 +1,1 @@
+<div id="content_view" class="wiki" style="display: block"> The '''personalization server''' comprises the web server tier, application server tier and data manipulation tier, and data tier (or the user profile). In the other hand, the ArabAgent client is the part that runs in the user machine (which here is the toolbar extension). </div>
