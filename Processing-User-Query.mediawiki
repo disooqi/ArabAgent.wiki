@@ -1,0 +1,19 @@
+<div id="content_view" class="wiki" style="display: block"> The '''query customizer''' component is responsible for individualize query submitted to search engines monitored by the ArabAgent system. The query customizer is another component used for [[ArabAgent Personalization Technique|personalizing]] user access to the web. The other component is the [[ArabAgent ranking and filtering|ranking and filtering component]].<br /> <br />  Personalizing the user experience using query processing techniques has several advantages over other techniques that handle (rank or tag) search results. Although, techniques the deal merely with search result set try to improve the effectiveness of the system by improving its precision at particular rank, it totally ignores the recall measure. The reason behind that is that the system is confined only to the set of result return by a certain query. This could declines the overall system performance in case where user submitted bad query keywords (the result hits contains no relevant data at all). Accordingly, some systems opt to personalize the search by modifying the user original query to avoid these drawbacks. Furthermore, it is difficult to ranking again all the result of the search engines. The user can't tolerate the relatively long time the system takes to rank all the results.<br /> <br />  In the other hand, one of the main disadvantages of the keyword search, which has been adopted by the majority of search engines such Google, is that the result is very sensitive for keywords used in web search. Different keywords yield different result for most search engines; even if they have the same meaning. Accordingly, modifying user query is tricky and difficult. You cannot augment new keywords to the user original query unless you are hundred percent sure they are going to improve the result. The keywords could take the query to another direction causing the result to decline in terms of both precision and recall.<br /> <br /> <br />  Therefore, in ArabAgent, we introduced a novel technique to modify the user query. Instead of adding just the synonyms for the query, a technique to reduce the ambiguity of the query is used. This technique is suitable only for the informational kind of queries <sup class="reference">[1]</sup> -queries that cover a broad topic (e.g., neural networks, ancient Greece) for which there may be thousands of relevant results and usually used for learning about the thing you are searching for. Using this technique with other kinds of queries such as transactional and navigational queries would harm them.<br /> <br /> <br /> <br /> <br /> 
+{| class="captionBox" style="margin-left: auto; margin-right: auto"
+| class="captionedImage" |
+[[Image:query_custom.png|query_custom.png]]
+|-
+| class="imageCaption" | Figure 1: Query Customizer Component
+|}
+<br /> <br />  Figure 1 depicts the sub-component of the query customizer. The technique is summarized in the following algorithm:<br /> 
+
+# Identify just the phrases (not the concept) in the query using the [[Phrase Detection|phrase detection sub-component]] of the [[ArabAgent Text Processing|text processing component]], then
+# Use the [[ArabAgent user model|user model]] to disambiguate the phrases in query with most interesting concept to user.
+# Replace each phrase in the query by another phrase for the same concept, but with minimum senses or concepts. (this could only done for informational queries, however other queries such navigational and transactional queries is not suitable)
+# The component could (optional) limit the search of the search engine to certain websites.
+# The component could (optional) add synonyms and acronyms for each phrase in the query (this is only provided for informational queries)
+<br /> <span style="display: block; text-align: center"><br /> </span>
+----
+
+# Andrei Broder. 2002. A taxonomy of web search. ''SIGIR Forum'' 36, 2 (September 2002), 3-10.
+</div>
