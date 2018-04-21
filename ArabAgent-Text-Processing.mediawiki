@@ -1,0 +1,10 @@
+<div id="content_view" class="wiki" style="display: block">The main goal of the '''text processing component''' is identifying concepts from documents; either these documents are web pages from the [[ArabAgent User Feedback|user relevance feedback]] or web pages return as a result from search engines. It also used to identify phrases (not concepts) as a part of [[Processing User Query|user query processing]] task.<br /> <br /> The text processing step is fully or partially required for the following: [[Updating User Profile|user profile updating Task]], [[ArabAgent Personalization Technique|filtering and customization Task]], and [[Processing User Query|query modifying task]].<br /> <br />  Identifying concepts from documents considers two steps. The first step is to [[Phrase Detection|detect phrases]] that seems to be concepts and assign for each of them the corresponding prospective concept(s) id(s) (in case of polysemy, a term can have several concept ids), and second step is to [[Phrase Sense Disambiguation|disambiguate between concepts]] for phrases that have multiple concepts.<br /> <br /> 
+=Preparing Data from Wikipedia=
+ Before anything can get into work, data and statistics that are used in the disambiguation process and semantic relatedness task should be [[Preparing Data from Wikipedia|elicited and prepared]]. [http://dumps.wikimedia.org/arwiki/latest/ Arabic Wikipedia dump] is used for this purpose many for many of its [[Wikipedia Advantages|advantages]]. The Wikipedia dump is used to generate the following tables that stored in files:<br /> 
+
+* concept_inlinkCount:
+* concept_outlinkCount
+* concept_inConceptList
+* concept_outConceptList
+* term_conceptsList
+<br />  For more information of these files generated from Wikipedia please visit the Preparing Data from Wikipedia page. </div>
