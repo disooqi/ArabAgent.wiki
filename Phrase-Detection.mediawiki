@@ -1,0 +1,24 @@
+<div id="content_view" class="wiki" style="display: block"> The '''term detection step''' goes as follows: after [[Arabic Text Tokenization|tokenizing the document]], the tokens are [[Arabic Text Normalization|normalized]]; using the [[Unified normalization technique|unified normalization]]<sup class="reference">[1]</sup> . The document then is processed to generate word n-grams. The n-gram generation process differs from the usual way of producing n-gram; the concept ids are assigned during the n-gram generation process. See the algorithm in the box below. While the system generates n-grams, it tries to match the n-gram to the [[Synonym|synonyms ]]of each different concept and assign the [[concept id|concept id(s)]] to the term in case a match occurs. Phrase or n-grams of several concept ids is saved for latter disambiguation in the second step. The size of the n-gram, n, is equal to length of synonym with maximum length. Although, there is little likelihood to produce wrong phrases, the customized method for generating n-gram has the advantage of reducing ambiguity by trying to produce longer phrases first.<br /> <br /> 
+ Input: TokensQ (queue of all document tokens), nList (a list of n-gram size), synDic (synonym-concept_ids dictionary),
+ n (size of n-gram)
+ Output: list of phrases, each with its prospective concept(s)
+ Algorithm:
+ 1)If TokensQ size = 0, then return;
+ 2)Else If TokensQ size >= n, Choose first n tokens from the TokensQ into nList.
+ 3)Else, choose all tokens from the TokensQ into nList.
+ 4)Constitute a phrase by concatenating all the tokens in nList.
+ 5)Try to find a corresponding synonym(s) for the phrase.
+ 6)If (synonym(s) found in synDic)
+   a)Assign the concept_id(s) to the phrase.
+   b)Empty nList.
+   c)Go to step 1.
+ 7)Else (the phrase has no corresponding synonym)
+   a)Then remove one token from the end of nList.
+   b)Check the size of nList after removal
+     i)If number of tokens that exist in nList > 0, then go to step 4.
+     ii)Else, go to step 1.
+<br />  The [[Stopwords Removal|stopwords removal process]] begins after the detection process and the reason for that is some phrases may contain stopwords, which will not be matched if we remove the stopwords before the n-gram process. For example, the phrase “مهرجان كان” if we remove stopwords before n-grams process the word “كان” is going to be remove, but if we removed stopwords after n-gram process nothing going to be removed. (In Wikipedia, stopwords don’t have corresponding articles, so stopwords don’t exist as concepts in the synonym-concept_ids dictionary).<br /> <br />  Many phrases may refer to the same concept, so the appearance of one of them in the document makes it subject to replace by the equivalent concept id; this solves the problem of synonyms. In case of polysemy problem, phrases might lie under several concepts. The second step arise here as a technique to [[Phrase Sense Disambiguation|disambiguate between the several concepts]] and choose the right concept id. Techniques are illustrated in the next section. As a result unwilling match is prevented with the same spelling but with different in meanings phrase.<br /> <br />  After replacing all the phrases and terms by their right concept id, we treat the document as if it is “bag of words”; however, it is actually a page of concepts. The rest of the [[Information Retrieval|information retrieval]] steps remain as it is. An extra step is to go through the previous steps manually for substituting the query’s phrases by the intending concepts ids.
+----
+
+# El-Disooqi M., Arafa W. and Darwish K. Stemming techniques of Arabic Language: Comparative Study from the Information Retrieval Perspective. The Egyptian Computer Journal , Vol. 36 No. 1, June 2009.
+</div>
