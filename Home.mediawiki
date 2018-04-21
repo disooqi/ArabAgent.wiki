@@ -1,0 +1,10 @@
+<div id="content_view" class="wiki" style="display: block"> This Wikispace is about [[ArabAgent|ArabAgent System]]. ArabAgent system is a web personalization system used to individualize web activities and experience to over Arabic content (Web pages and links) on the internet. It is used to personalize web search results (Google so far) and filter news articles (Ahram Gate so far).<br /> <br />  The ArabAgent is in a form of a toolbar extension that could be installed in either Firefox browser or Internet Explorer browser. The toolbar connects with a personalization server (where you user profile is) either to update your user profile or filter out and customize web search results and news articles. You Could download the [http://www.desouki.org/firefox_toolbar.xpi Firefox toolbar] or [http://www.desouki.org/ie_toolbar.exe Internet Explorer toolbar] and try it.<br /> <br />  The ArabAgent system is a part of a master thesis named " [https://docs.google.com/viewer?a=v&pid=explorer&chrome=true&srcid=0B9_hC9mqbkz7ZDRhMjFiNDUtMDE4OC00OTc0LTg5OTctZDI2NDkwYTM4N2Y0&hl=en_US An Intelligent Agent for Arabic Web Information Retrieval]" by [http://www.desouki.org Mohamed Ibrahim El-Desouki], a student at "[http://issr.cu.edu.eg/ Institute of Statistical Studies and Research]" at "[http://cuportal.cu.edu.eg/ar/ Cairo University]".<br /> <br />  For testing ArabAgent System please refer to one of the following: <br />  (Note: since the application is uploaded to the free web hosting service "Google App Engine", it has only a limited quota to work with. So you may find one of the links is not working)<br /> 
+
+* http://elwakeel-elaraby.appspot.com/
+* http://disooqi.appspot.com/
+<br />  To use ArabAgent system you have to have an account on google to hold you user profile.<br /> <br />  The thesis is supervised by:<br /> 
+
+# Dr. Mervat Gheith
+# Dr. Waleed Arafa
+# Dr. Kareem Darwish
+<br />  Contact me at:<br />  Email: [[mailto:disooqi@gmail.com|disooqi@gmail.com]]<br />  Mobile phone: (+20) 01003046958 </div>
